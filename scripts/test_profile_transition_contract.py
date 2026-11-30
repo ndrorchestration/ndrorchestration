@@ -5,6 +5,7 @@ from pathlib import Path
 from profile_transition_contract import (
     blob_sha, check_profile, PROFILE_URL, RAW_URL, LEGACY_BLOB,
     LEGACY_MARKERS, CANDIDATE_MARKERS, PRIOR_PROFILE_BLOB, PRIOR_PROFILE_MARKERS,
+    QUALIFIED_PROFILE_BLOB, QUALIFIED_PROFILE_MARKERS,
 )
 
 
@@ -43,10 +44,47 @@ class ProfileTransitionTests(unittest.TestCase):
                             raw=(200, RAW_URL, self.candidate))
         self.assertEqual(result["result"], "PASS")
 
-    def test_qualified_successor_required(self):
-        body = self.candidate.replace(b"Proposed successor identity", b"Current official identity")
+    def test_pending_cutover_wording_rejected(self):
+        body = self.candidate.replace(b"My experimental agentic governance research, formerly DGAF.",
+                                      b"My experimental agentic governance research, formerly DGAF. The formal identity cutover is pending.")
+        self.assertNotEqual(body, self.candidate)
+        self.surface["local_source"]["git_blob_sha"] = blob_sha(body)
+        result = self.check(candidate=body)
+        self.assertEqual(result["candidate_contract"], "FAIL")
+        self.assertIn("candidate still describes the AGO cutover as pending", result["errors"])
+
+    def test_former_name_lineage_required(self):
+        body = self.candidate.replace(b", formerly DGAF.", b".")
+        self.assertNotEqual(body, self.candidate)
+        self.surface["local_source"]["git_blob_sha"] = blob_sha(body)
+        result = self.check(candidate=body)
+        self.assertEqual(result["candidate_contract"], "FAIL")
+        self.assertIn("candidate former-name lineage missing", result["errors"])
+
+    def test_old_repository_slug_rejected(self):
+        body = self.candidate.replace(b"ndrorchestration/Agentic-Governance-Orchestrator)", b"ndrorchestration/DGAF-Framework)", 1)
+        self.assertNotEqual(body, self.candidate)
         self.surface["local_source"]["git_blob_sha"] = blob_sha(body)
         self.assertEqual(self.check(candidate=body)["candidate_contract"], "FAIL")
+
+    def test_exact_qualified_profile_transition(self):
+        qualified = Path("README.archive.2026-11-30.md").read_bytes()
+        self.assertEqual(blob_sha(qualified), QUALIFIED_PROFILE_BLOB)
+        result = self.check(base_blob=QUALIFIED_PROFILE_BLOB,
+                            rendered=(200, PROFILE_URL, " ".join(QUALIFIED_PROFILE_MARKERS)),
+                            raw=(200, RAW_URL, qualified))
+        self.assertEqual(result["mode"], "PR_EXISTING_QUALIFIED_AGO_PROFILE")
+        self.assertEqual(result["result"], "PASS")
+        self.assertFalse(result["publication_authorized"])
+
+    def test_qualified_profile_requires_exact_public_blob_and_review(self):
+        result = self.check(base_blob=QUALIFIED_PROFILE_BLOB,
+                            rendered=(200, PROFILE_URL, " ".join(QUALIFIED_PROFILE_MARKERS)),
+                            raw=(200, RAW_URL, self.candidate))
+        self.assertEqual(result["expected_public_blob"], QUALIFIED_PROFILE_BLOB)
+        self.assertEqual(result["result"], "FAIL")
+        self.surface["release_gate"] = "PASS"
+        self.assertIn("PR transition requires REVIEW gate", self.check(base_blob=QUALIFIED_PROFILE_BLOB)["errors"])
 
     def test_exact_prior_profile_transition(self):
         prior = Path("README.archive.2026-11-27.md").read_bytes()

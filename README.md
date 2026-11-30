@@ -6,9 +6,9 @@ I’m open to remote work in AI evaluation, prompt engineering and AI training. 
 
 ## Five flagship projects
 
-### 01 — [Agentic Governance Orchestrator (AGO)](https://github.com/ndrorchestration/DGAF-Framework)
+### 01 — [Agentic Governance Orchestrator (AGO)](https://github.com/ndrorchestration/Agentic-Governance-Orchestrator)
 
-Proposed successor identity for my experimental agentic governance research (currently hosted in the DGAF-Framework repository). It investigates evidence-bound authorization, provenance and accountable orchestration. A conventional policy checker matched the earlier decision model across 112,200 enumerated synthetic states. The incremental value of the broader assurance lifecycle remains an open research question; independent validation and high-assurance authorization are not established. The formal identity cutover is pending.
+My experimental agentic governance research, formerly DGAF. It investigates evidence-bound authorization, provenance and accountable orchestration. A conventional policy checker matched the earlier decision model across 112,200 enumerated synthetic states. The incremental value of the broader assurance lifecycle remains an open research question; independent validation and high-assurance authorization are not established.
 
 ### 02 — [Agent Control Plane (ACP)](https://github.com/ndrorchestration/agent-control-plane)
 
