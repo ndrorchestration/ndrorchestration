@@ -9,7 +9,7 @@ PROFILE_URL = "https://github.com/ndrorchestration/ndrorchestration/blob/main/RE
 RAW_URL = "https://raw.githubusercontent.com/ndrorchestration/ndrorchestration/main/README.md"
 LEGACY_MARKERS = ("Agentic Assurance", "Tektite", "What did the system actually do")
 PROJECTS = (
-    ("Agentic Governance Orchestrator (AGO)", "DGAF-Framework"),
+    ("Agentic Governance Orchestrator (AGO)", "Agentic-Governance-Orchestrator"),
     ("Agent Control Plane (ACP)", "agent-control-plane"),
     ("To Sail the Starry Sky", "ToSailtheStarrySky-jrpg"),
     ("ResumeApex Career Assistance Evaluation Suite", "resumeapex-eval"),
@@ -26,6 +26,13 @@ CANDIDATE_MARKERS = ("Five flagship projects", "Five additional selected project
 
 
 PRIOR_PROFILE_MARKERS = tuple(PRIOR_PROFILE_NAME if marker == "Agentic Governance Orchestrator (AGO)" else marker for marker in CANDIDATE_MARKERS)
+
+# Published by PR #87: AGO named as a proposed successor with the cutover still pending.
+QUALIFIED_PROFILE_BLOB = "59424d1a6a42caeaa832d80bf76c4b244722abde"
+PENDING_CUTOVER_PHRASES = ("formal identity cutover is pending", "Proposed successor identity")
+QUALIFIED_PROFILE_MARKERS = CANDIDATE_MARKERS + ("formal identity cutover is pending",)
+# The candidate states the completed rename and keeps the former name traceable.
+CUTOVER_LINEAGE_PHRASE = "formerly DGAF"
 
 
 def blob_sha(body):
@@ -68,8 +75,11 @@ def check_profile(surface, local_bytes, event, ref, rendered, raw, base_blob=Non
         errors.append("candidate project heading/order mismatch")
     if not all(marker in "\n".join(lines) for marker in CANDIDATE_MARKERS):
         errors.append("candidate markers missing")
-    if "formal identity cutover is pending" not in "\n".join(lines) or "Proposed successor identity" not in "\n".join(lines):
-        errors.append("candidate identity qualification missing")
+    text = "\n".join(lines)
+    if any(phrase in text for phrase in PENDING_CUTOVER_PHRASES):
+        errors.append("candidate still describes the AGO cutover as pending")
+    if CUTOVER_LINEAGE_PHRASE not in text:
+        errors.append("candidate former-name lineage missing")
     candidate_ok = not errors
 
     if event == "pull_request":
@@ -79,6 +89,10 @@ def check_profile(surface, local_bytes, event, ref, rendered, raw, base_blob=Non
                 errors.append("PR transition requires REVIEW gate")
         elif base_blob == PRIOR_PROFILE_BLOB:
             mode, expected_blob, markers = "PR_EXISTING_TEN_PROJECT_PROFILE", PRIOR_PROFILE_BLOB, PRIOR_PROFILE_MARKERS
+            if surface.get("release_gate") != "REVIEW":
+                errors.append("PR transition requires REVIEW gate")
+        elif base_blob == QUALIFIED_PROFILE_BLOB:
+            mode, expected_blob, markers = "PR_EXISTING_QUALIFIED_AGO_PROFILE", QUALIFIED_PROFILE_BLOB, QUALIFIED_PROFILE_MARKERS
             if surface.get("release_gate") != "REVIEW":
                 errors.append("PR transition requires REVIEW gate")
         elif base_blob == local_blob:
