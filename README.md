@@ -12,21 +12,21 @@ I'm currently developing my technical proficiency and seeking opportunities in A
 
 [Connect on LinkedIn](https://www.linkedin.com/in/andrewhensel)
 
-## Selected projects
+## Five flagship projects
 
-### [Agentic Governance Orchestrator (AGO)](https://github.com/ndrorchestration/Agentic-Governance-Orchestrator)
+### 01 — [Agentic Governance Orchestrator (AGO)](https://github.com/ndrorchestration/Agentic-Governance-Orchestrator)
 
-Experimental research into evidence-bound authorization, provenance and accountable agentic workflows.
+My experimental agentic governance research, formerly DGAF. It explores evidence-bound authorization, provenance and accountable agentic workflows.
 
 A conventional policy comparator matched the earlier decision model across 112,200 enumerated synthetic states. The incremental value of the broader assurance lifecycle remains under investigation. Independent efficacy and high-assurance authorization have not been established.
 
-### [Agent Control Plane (ACP)](https://github.com/ndrorchestration/agent-control-plane)
+### 02 — [Agent Control Plane (ACP)](https://github.com/ndrorchestration/agent-control-plane)
 
 An experimental Python control-plane kernel exploring deterministic task dispatch, permission checks, cancellation, execution budgets and provenance.
 
 Local tests establish bounded implementation behavior, not production reliability or security certification.
 
-### [To Sail the Starry Sky](https://github.com/ndrorchestration/ToSailtheStarrySky-jrpg)
+### 03 — [To Sail the Starry Sky](https://github.com/ndrorchestration/ToSailtheStarrySky-jrpg)
 
 An independent, story-driven science-fantasy JRPG being developed in Unreal Engine.
 
@@ -34,25 +34,25 @@ This project explores human-directed, AI-assisted game development across narrat
 
 Currently in early pre-alpha, with development focused on its opening vertical slice, *First Wake*.
 
-### [ResumeApex Career Assistance Evaluation Suite](https://github.com/ndrorchestration/resumeapex-eval)
+### 04 — [ResumeApex Career Assistance Evaluation Suite](https://github.com/ndrorchestration/resumeapex-eval)
 
 An experimental evaluation harness for AI-assisted résumé and career tasks.
 
 Known-answer fixture tests demonstrate bounded evaluator behavior and deterministic repeatability. Broader empirical model performance and independent validation remain open.
 
-### [Collabration](https://github.com/ndrorchestration/Collabration)
+### 05 — [Collabration](https://github.com/ndrorchestration/Collabration)
 
 An alpha-stage social application exploring accountable human–AI collaboration, approval workflows and revision-aware content provenance.
 
-## Additional portfolio projects
+## Five additional selected projects
 
 | Project | Focus |
 | --- | --- |
-| [AI Evaluation Workbench](https://github.com/ndrorchestration/junior-apogee-app) | Experimental local evaluation, QA and reporting workflows |
-| [Orbit-Driftwatch](https://github.com/ndrorchestration/Orbit-Driftwatch) | Deterministic demonstrations of agent observability, disagreement and evidence coverage |
-| [MORSE](https://github.com/ndrorchestration/Morse-Orchestration) | Synthetic experiments in multi-timescale orchestration and scheduling |
-| [AI Prompt Systems Portfolio](https://github.com/ndrorchestration/ai-prompt-systems-portfolio) | Prompt architecture, evaluation specifications and failure-aware instruction design |
-| [Sentinel Governance](https://github.com/ndrorchestration/sentinel-governance) | Experimental CI failure observation and reviewable workflow repair proposals |
+| **06 — [AI Evaluation Workbench](https://github.com/ndrorchestration/junior-apogee-app)** | Experimental local evaluation, QA and reporting workflows |
+| **07 — [Orbit-Driftwatch](https://github.com/ndrorchestration/Orbit-Driftwatch)** | Deterministic demonstrations of agent observability, disagreement and evidence coverage |
+| **08 — [MORSE](https://github.com/ndrorchestration/Morse-Orchestration)** | Synthetic experiments in multi-timescale orchestration and scheduling |
+| **09 — [AI Prompt Systems Portfolio](https://github.com/ndrorchestration/ai-prompt-systems-portfolio)** | Prompt architecture, evaluation specifications and failure-aware instruction design |
+| **10 — [Sentinel Governance](https://github.com/ndrorchestration/sentinel-governance)** | Experimental CI failure observation and reviewable workflow repair proposals |
 
 ## Research and development philosophy
 
