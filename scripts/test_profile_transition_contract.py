@@ -5,7 +5,7 @@ from pathlib import Path
 from profile_transition_contract import (
     blob_sha, check_profile, PROFILE_URL, RAW_URL, LEGACY_BLOB,
     LEGACY_MARKERS, CANDIDATE_MARKERS, PRIOR_PROFILE_BLOB, PRIOR_PROFILE_MARKERS,
-    QUALIFIED_PROFILE_BLOB, QUALIFIED_PROFILE_MARKERS,
+    QUALIFIED_PROFILE_BLOB, QUALIFIED_PROFILE_MARKERS, POST_CUTOVER_PROFILE_BLOB,
 )
 
 
@@ -105,6 +105,25 @@ class ProfileTransitionTests(unittest.TestCase):
         self.assertEqual(result["result"], "FAIL")
         self.surface["release_gate"] = "PASS"
         self.assertIn("PR transition requires REVIEW gate", self.check(base_blob=PRIOR_PROFILE_BLOB)["errors"])
+
+    def test_exact_post_cutover_profile_transition(self):
+        prior = Path("README.archive.2026-12-03.md").read_bytes()
+        self.assertEqual(blob_sha(prior), POST_CUTOVER_PROFILE_BLOB)
+        result = self.check(base_blob=POST_CUTOVER_PROFILE_BLOB,
+                            rendered=(200, PROFILE_URL, " ".join(CANDIDATE_MARKERS)),
+                            raw=(200, RAW_URL, prior))
+        self.assertEqual(result["mode"], "PR_EXISTING_POST_CUTOVER_PROFILE")
+        self.assertEqual(result["result"], "PASS")
+        self.assertFalse(result["publication_authorized"])
+
+    def test_post_cutover_requires_exact_public_blob_and_review(self):
+        result = self.check(base_blob=POST_CUTOVER_PROFILE_BLOB,
+                            rendered=(200, PROFILE_URL, " ".join(CANDIDATE_MARKERS)),
+                            raw=(200, RAW_URL, self.candidate))
+        self.assertEqual(result["expected_public_blob"], POST_CUTOVER_PROFILE_BLOB)
+        self.assertEqual(result["result"], "FAIL")
+        self.surface["release_gate"] = "PASS"
+        self.assertIn("PR transition requires REVIEW gate", self.check(base_blob=POST_CUTOVER_PROFILE_BLOB)["errors"])
 
     def test_unknown_or_missing_pr_base(self):
         for base in (None, "0" * 40):
