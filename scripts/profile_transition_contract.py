@@ -33,6 +33,8 @@ PENDING_CUTOVER_PHRASES = ("formal identity cutover is pending", "Proposed succe
 QUALIFIED_PROFILE_MARKERS = CANDIDATE_MARKERS + ("formal identity cutover is pending",)
 # The candidate states the completed rename and keeps the former name traceable.
 CUTOVER_LINEAGE_PHRASE = "formerly DGAF"
+# Exact published post-cutover predecessor, verified before this profile revision.
+POST_CUTOVER_PROFILE_BLOB = "011735b53b80670bfa30aea2f8104654c8b30286"
 
 
 def blob_sha(body):
@@ -93,6 +95,10 @@ def check_profile(surface, local_bytes, event, ref, rendered, raw, base_blob=Non
                 errors.append("PR transition requires REVIEW gate")
         elif base_blob == QUALIFIED_PROFILE_BLOB:
             mode, expected_blob, markers = "PR_EXISTING_QUALIFIED_AGO_PROFILE", QUALIFIED_PROFILE_BLOB, QUALIFIED_PROFILE_MARKERS
+            if surface.get("release_gate") != "REVIEW":
+                errors.append("PR transition requires REVIEW gate")
+        elif base_blob == POST_CUTOVER_PROFILE_BLOB:
+            mode, expected_blob, markers = "PR_EXISTING_POST_CUTOVER_PROFILE", POST_CUTOVER_PROFILE_BLOB, CANDIDATE_MARKERS
             if surface.get("release_gate") != "REVIEW":
                 errors.append("PR transition requires REVIEW gate")
         elif base_blob == local_blob:
